@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: ecom-application
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ecomdb
+    username: username
+    password: 'password'
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    database: POSTGRESQL
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+      dialect: org.hibernate.dialect.PostgreSQLDialect
+      format_sql: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+    shutdown:
+      enabled: true
+  info:
+    env:
+      enabled: true
+
+server:
+  shutdown: graceful
+
+info:
+  app:
+    name: MyNewApp
+    description: App built by us
+    version: 1.0.0
+    enabled: true
+
